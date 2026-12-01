@@ -1,0 +1,31 @@
+# ---- 环境与密钥 ----
+.venv/
+venv/
+.env
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 数据：原始数据与中间产物不入库 ----
+data/raw/
+data/interim/
+data/processed/
+experiments/**/artifacts/
+
+# ---- 其他 ----
+*.log

@@ -1,0 +1,16 @@
+# 大模型端点配置（与 default.yaml 的 llm 段合并，此处后写生效）
+#
+# provider:
+#   rule  —— 离线规则占位，无网络、无密钥，用于打通链路与写测试
+#   api   —— OpenAI 兼容接口，读 api_key_env 指定的环境变量
+#
+# 切换真实模型只需：
+#   $env:HRD_LLM_PROVIDER="api"
+#   $env:DEEPSEEK_API_KEY="sk-..."
+provider: rule
+model: deepseek-chat
+base_url: https://api.deepseek.com/v1
+api_key_env: DEEPSEEK_API_KEY
+temperature: 0.0
+max_retries: 2
+timeout_s: 60

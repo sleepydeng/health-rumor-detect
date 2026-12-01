@@ -1,0 +1,27 @@
+# 全局配置：引擎 v0.1
+# 所有可调参数集中于此；消融实验通过改这里实现，不复制代码。
+
+engine:
+  version: "0.1.0"
+  top_k: 8              # 每条断言检索的候选证据数
+  max_claims: 5         # 一篇文本最多拆出的断言数
+
+decision:
+  cost_fp: 10           # 把真科普判为谣言（误报）的代价
+  cost_fn: 1            # 漏判谣言的代价
+  min_refute_grade: "C" # "反驳等级≥支撑+1"规则生效所需的最低反驳等级
+  strict_review: false  # true 时，证据均未人工核对则一律输出 insufficient
+
+evidence:
+  library: "data/evidence/seed_evidence.jsonl"
+  stale_years: 5        # 超过该年数的证据降一级
+
+llm:
+  # rule = 离线规则占位（默认可跑可测）；api = OpenAI 兼容端点
+  provider: "rule"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com/v1"
+  api_key_env: "DEEPSEEK_API_KEY"
+  temperature: 0.0
+  max_retries: 2
+  timeout_s: 60
