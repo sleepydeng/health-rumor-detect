@@ -41,6 +41,17 @@ STOPWORDS: frozenset[str] = frozenset(
 
 _NON_WORD = re.compile(r"[^\w]+")
 
+#: 功能词：本身不承载话题信息，不能作为「两句话在谈同一件事」的证据。
+#: 反例（真实踩过）：「量子手环可以调理身体」与「没有证据表明食物可以治疗癌症」
+#: 唯一共有的词是「可以」，据此判"同一话题"会把无关证据误判成反驳。
+FUNCTION_WORDS: frozenset[str] = frozenset(
+    {
+        "可以", "可能", "能够", "进行", "具有", "属于", "这样", "那样", "一些",
+        "任何", "目前", "已经", "应该", "应当", "需要", "必须", "有助于", "相关",
+        "有关", "比较", "非常", "各种", "所有", "哪些", "是否", "如果", "因此",
+    }
+)
+
 
 def normalize_aliases(text: str) -> str:
     """把同义表述替换为规范词。"""
@@ -56,6 +67,11 @@ def tokens(text: str) -> list[str]:
             continue
         out.append(t.lower() if t.isascii() else t)
     return out
+
+
+def content_tokens(text: str) -> list[str]:
+    """只保留承载话题信息的词，用于判断两段文字是否在同一话题上。"""
+    return [t for t in tokens(text) if t not in FUNCTION_WORDS]
 
 
 def _char_set(text: str) -> set[str]:

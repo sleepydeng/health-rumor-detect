@@ -7,14 +7,14 @@
 
 ## 当前状态
 
-**v0.1 骨架阶段，里程碑 M0（引擎跑通）尚未达成。**
+**里程碑 M0 已达成**：引擎竖切可跑通——`hrd verify` 输入一段文本，输出契约 JSON（判定 + 断言 + 政策标签 + 证据 + 解释）。
 
 | 已就绪 | 尚未开始 |
 |---|---|
-| 仓库骨架、配置、依赖声明 | 推理流水线（编排 + API/CLI） |
-| 设计文档 v2.0 | 数据集与证据库正式版 |
-| 数据契约、配置、证据库与检索、等级评定、决策规则、语言层（规则/API 双实现），122 个测试 | 融合模型、实验 |
-| CI 骨架 | 证据库 26 条待人工核对（见 `data/evidence/REVIEW_QUEUE.md`） |
+| 仓库骨架、配置、依赖声明 | 数据集与证据库正式版（T2/T3） |
+| 设计文档 v2.0 | 融合模型与基线对比（T4） |
+| 数据契约、配置、检索、等级、决策、语言层、流水线、CLI/API，157 个测试 | 实验矩阵 E1–E10（T6） |
+| 推理链路端到端可跑（`hrd demo` 6 条样例） | 证据库 26 条待人工核对（`data/evidence/REVIEW_QUEUE.md`） |
 
 **v0.1 的边界**：只验证「输入文本 → 契约 JSON」这条链路通不通。这一版里断言拆解、谬误标签、立场判定都是**占位实现**，证据库只有 26 条且全部未人工核对。**任何人不得用 v0.1 的输出报告任何指标**，详见设计文档 3.6 节。
 
@@ -98,9 +98,12 @@ docs/         设计文档
 | 命令 | 作用 |
 |---|---|
 | `pytest -q` | 跑测试 |
-| `python scripts/build_seed.py` | 生成 seed 证据库 |
-| `hrd verify --text "..."` | 核验一段文本（v0.1 实现后可用） |
-| `uvicorn hrd.serving.api:app --reload` | 本地起 API（v0.1 实现后可用） |
+| `hrd verify --text "..."` | 核验一段文本，输出契约 JSON |
+| `hrd verify --file data/samples/demo_inputs.jsonl --compact` | 批量核验，一行一条 |
+| `hrd demo` | 跑内置 6 条样例，看判定与拒识理由 |
+| `python scripts/build_seed.py` | 重新生成 seed 证据库 |
+| `python scripts/review_queue.py` | 重新生成证据库核对清单 |
+| `uvicorn hrd.serving.api:app --reload` | 本地起 API，`/docs` 有 Swagger |
 
 ## 常见问题
 

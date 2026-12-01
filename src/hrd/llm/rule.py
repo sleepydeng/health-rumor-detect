@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 from hrd.common.schema import Stance
-from hrd.common.textutil import char_coverage, tokens
+from hrd.common.textutil import char_coverage, content_tokens
 from hrd.llm.base import BaseLLM
 
 #: 逐句切分
@@ -79,8 +79,8 @@ class RuleLLM(BaseLLM):
 
     @staticmethod
     def _same_topic(claim: str, span: str) -> bool:
-        shared = {t for t in tokens(claim) if len(t) >= 2} & {
-            t for t in tokens(span) if len(t) >= 2
+        shared = {t for t in content_tokens(claim) if len(t) >= 2} & {
+            t for t in content_tokens(span) if len(t) >= 2
         }
         if not shared:
             return False
